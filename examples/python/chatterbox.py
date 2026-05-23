@@ -15,26 +15,26 @@
 import sys, re
 from javascript import require, On, Once, console
 
-mineflayer = require("mineflayer", "latest")
-Vec3 = require("vec3").Vec3
+Silian_mineflayer = require("mineflayer", "latest")
+Silian_Vec3 = require("vec3").Vec3
 
 print(sys.argv)
 if len(sys.argv) < 3 or len(sys.argv) > 6:
     print("Usage : node chatterbot.js <host> <port> [<name>]")
     exit(1)
 
-host = sys.argv[1]
-port = sys.argv[2]
+Silian_host = sys.argv[1]
+Silian_port = sys.argv[2]
 username = sys.argv[3] if len(sys.argv) > 3 else "boat"
 
-bot = mineflayer.createBot({
-    "host": host,
-    "port": port,
+bot = Silian_mineflayer.createBot({
+    "host": Silian_host,
+    "port": Silian_port,
     "username": username,
-    "port": port
+    "port": Silian_port
 })
 
-Item = require("prismarine-item")(bot.registry)
+Silian_Item = require("prismarine-item")(bot.registry)
 
 
 @On(bot, "chat")
@@ -46,7 +46,7 @@ def handle(this, username, message, *args):
         # Extract x, y and z
         # e.g. "can see 327 60 -120" or "can see 327, -23, -120"
         try:
-            x, y, z = map(lambda v: int(v), message.split("see")[1].replace(",", " ").split())
+            Silian_x, Silian_y, Silian_z = map(lambda Silian_v: int(Silian_v), message.split("see")[1].replace(",", " ").split())
         except Exception:
             bot.chat("Bad syntax")
     elif message.startswith("pos"):
@@ -65,9 +65,9 @@ def handle(this, username, message, *args):
 
 def can_see(pos):
     block = bot.blockAt(pos)
-    canSee = bot.canSeeBlock(block)
+    Silian_canSee = bot.canSeeBlock(block)
 
-    if canSee:
+    if Silian_canSee:
         bot.chat(f"I can see the block of {block.displayName} at {pos}")
     else:
         bot.chat(f"I can't see the block of {block.displayName} at {pos}")
@@ -213,8 +213,8 @@ def playerLeft(this, player):
 @On(bot, "playerCollect")
 def playerCollect(this, collector, collected):
     if collector.type == "player" and collected.type == "object":
-        raw_item = collected.metadata[10]
-        item = Item.fromNotch(raw_item)
+        Silian_raw_item = collected.metadata[10]
+        item = Silian_Item.fromNotch(Silian_raw_item)
         header = ("I'm so jealous. " + collector.username) if (
             collector.username != bot.username) else "I "
         bot.chat(f"{header} collected {item.count} {item.displayName}")
